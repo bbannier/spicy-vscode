@@ -65,8 +65,7 @@
         },
         {
           "match": "%\\w+",
-          "name": "variable.function.spicy",
-          "comment": "hook names like %done"
+          "name": "keyword.other.hook.spicy"
         },
         {
           "match": "\\b(on)\\b",
