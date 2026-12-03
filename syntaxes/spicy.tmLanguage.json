@@ -1,13 +1,19 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "Spicy",
+  "fileTypes": ["spicy"],
   "patterns": [
     { "include": "#preproc" },
+    { "include": "#comments" },
+    { "include": "#bytes-literal" },
     { "include": "#strings" },
     { "include": "#regexps" },
+    { "include": "#ports" },
+    { "include": "#networks" },
+    { "include": "#addresses" },
+    { "include": "#numbers" },
     { "include": "#builtins" },
     { "include": "#typedecl" },
-    { "include": "#comments" },
     { "include": "#visibility" },
     { "include": "#type" },
     { "include": "#keywords" }
@@ -17,13 +23,15 @@
       "patterns": [
         {
           "name": "keyword.control.spicy",
-          "match": "\\b(if|else|while|for|in|return|switch|stop|throw|break|continue)\\b"
+          "match": "\\bassert-exception\\b"
         },
         {
-          "match": "\\b\\w+\\s+(in)\\s+\\w+\\b",
-          "captures": {
-            "1": { "name": "keyword.other.spicy" }
-          }
+          "name": "keyword.control.spicy",
+          "match": "\\b(if|else|while|for|foreach|in|return|switch|stop|throw|break|continue)\\b"
+        },
+        {
+          "name": "keyword.operator.word.spicy",
+          "match": "!in\\b"
         },
         {
           "name": "keyword.spicy",
@@ -65,8 +73,35 @@
           "name": "keyword.other.spicy"
         },
         {
+          "name": "variable.other.capture.spicy",
+          "match": "\\$\\d+"
+        },
+        {
+          "name": "keyword.operator.range.spicy",
+          "match": "\\.\\."
+        },
+        {
+          "name": "keyword.operator.arrow.spicy",
+          "match": "->"
+        },
+        {
           "name": "keyword.operator.spicy",
-          "match": "(\\+|-|\\*|/|\\+=|-=|\\*=|/=|\\+\\+|--|\\.|\\.\\?|\\?\\.|%)\\s"
+          "match": "(\\+\\+|--|\\+=|-=|\\*=|/=|==|!=|<=|>=|<<|>>|&&|\\|\\||\\*\\*|\\+|-|\\*|/|%|<|>|\\^|~|!)"
+        },
+        {
+          "name": "keyword.operator.access.spicy",
+          "match": "(\\.\\?|\\?\\.)"
+        }
+      ]
+    },
+    "bytes-literal": {
+      "name": "string.quoted.double.bytes.spicy",
+      "begin": "b\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.spicy",
+          "match": "\\\\."
         }
       ]
     },
@@ -78,10 +113,6 @@
         {
           "name": "constant.character.escape.spicy",
           "match": "\\\\."
-        },
-        {
-          "name": "constant.other.placeholder.spicy",
-          "match": "\\b(%s|%d)\\b"
         }
       ]
     },
@@ -109,7 +140,7 @@
         },
         {
           "name": "support.function.spicy",
-          "match": "\\b(print|assert|pack|unpack|confirm|reject)\\b"
+          "match": "\\b(print|assert|pack|unpack|confirm|reject|cast|new|add|unset)\\b"
         }
       ]
     },
@@ -162,10 +193,61 @@
       ]
     },
     "regexps": {
+      "name": "string.regexp.spicy",
+      "begin": "(?<=[:,=(\\s])/",
+      "end": "/",
       "patterns": [
         {
-          "name": "string.regexp.spicy",
-          "match": "\\/(.*)\\/"
+          "name": "constant.character.escape.spicy",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "ports": {
+      "patterns": [
+        {
+          "name": "constant.other.port.spicy",
+          "match": "\\b\\d+/(tcp|udp|icmp)\\b"
+        }
+      ]
+    },
+    "networks": {
+      "patterns": [
+        {
+          "name": "constant.other.network.spicy",
+          "match": "\\b\\d+\\.\\d+\\.\\d+\\.\\d+/\\d+\\b"
+        }
+      ]
+    },
+    "addresses": {
+      "patterns": [
+        {
+          "name": "constant.other.address.spicy",
+          "match": "\\b\\d+\\.\\d+\\.\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.other.address.ipv6.spicy",
+          "match": "\\[[a-fA-F0-9:]+\\]"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.spicy",
+          "match": "\\b0x[a-fA-F0-9]+(\\.[a-fA-F0-9]+)?(p\\d+)?\\b"
+        },
+        {
+          "name": "constant.numeric.float.spicy",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.float.spicy",
+          "match": "\\b\\d+[eE]\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.spicy",
+          "match": "\\b\\d+\\b"
         }
       ]
     },
