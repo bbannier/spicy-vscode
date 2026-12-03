@@ -1,263 +1,263 @@
 {
-  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "Spicy",
-  "fileTypes": ["spicy"],
-  "patterns": [
-    { "include": "#preproc" },
-    { "include": "#comments" },
-    { "include": "#bytes-literal" },
-    { "include": "#strings" },
-    { "include": "#regexps" },
-    { "include": "#ports" },
-    { "include": "#networks" },
-    { "include": "#addresses" },
-    { "include": "#numbers" },
-    { "include": "#builtins" },
-    { "include": "#typedecl" },
-    { "include": "#visibility" },
-    { "include": "#type" },
-    { "include": "#keywords" }
-  ],
-  "repository": {
-    "keywords": {
-      "patterns": [
-        {
-          "name": "keyword.control.spicy",
-          "match": "\\bassert-exception\\b"
-        },
-        {
-          "name": "keyword.control.spicy",
-          "match": "\\b(if|else|while|for|foreach|in|return|switch|stop|throw|break|continue)\\b"
-        },
-        {
-          "name": "keyword.operator.word.spicy",
-          "match": "!in\\b"
-        },
-        {
-          "name": "keyword.spicy",
-          "match": "\\bmodule\\b"
-        },
-        {
-          "name": "constant.language.spicy",
-          "match": "(True|False)"
-        },
-        {
-          "name": "support.function.spicy",
-          "match": "\\b(function|hook)\\b"
-        },
-        {
-          "name": "keyword.control.import.spicy",
-          "match": "\\bimport\\b"
-        },
-        {
-          "name": "variable.language.spicy",
-          "match": "\\bself\\b"
-        },
-        {
-          "name": "variable.language.spicy",
-          "match": "\\$\\$"
-        },
-        {
-          "match": "(%(\\w+)(-\\w+))*\\s*(;|=)",
-          "captures": {
-            "1": { "name": "entity.other.attribute-name.spicy" }
-          }
-        },
-        {
-          "match": "%\\w+",
-          "name": "keyword.other.hook.spicy"
-        },
-        {
-          "match": "\\b(on)\\b",
-          "name": "keyword.other.spicy"
-        },
-        {
-          "name": "variable.other.capture.spicy",
-          "match": "\\$\\d+"
-        },
-        {
-          "name": "keyword.operator.range.spicy",
-          "match": "\\.\\."
-        },
-        {
-          "name": "keyword.operator.arrow.spicy",
-          "match": "->"
-        },
-        {
-          "name": "keyword.operator.spicy",
-          "match": "(\\+\\+|--|\\+=|-=|\\*=|/=|==|!=|<=|>=|<<|>>|&&|\\|\\||\\*\\*|\\+|-|\\*|/|%|<|>|\\^|~|!)"
-        },
-        {
-          "name": "keyword.operator.access.spicy",
-          "match": "(\\.\\?|\\?\\.)"
-        }
-      ]
-    },
-    "bytes-literal": {
-      "name": "string.quoted.double.bytes.spicy",
-      "begin": "b\"",
-      "end": "\"",
-      "patterns": [
-        {
-          "name": "constant.character.escape.spicy",
-          "match": "\\\\."
-        }
-      ]
-    },
-    "strings": {
-      "name": "string.quoted.double.spicy",
-      "begin": "\"",
-      "end": "\"",
-      "patterns": [
-        {
-          "name": "constant.character.escape.spicy",
-          "match": "\\\\."
-        }
-      ]
-    },
-    "comments": {
-      "patterns": [
-        {
-          "name": "comment.line.spicy",
-          "match": "#(.*)$"
-        }
-      ]
-    },
-    "builtins": {
-      "patterns": [
-        {
-          "name": "storage.type.spicy",
-          "match": "\\b(u?int(8|16|32|64))\\b"
-        },
-        {
-          "name": "storage.type.spicy",
-          "match": "\\b(bitfield|bool|bytes|string|sink)\\b"
-        },
-        {
-          "name": "storage.type.spicy",
-          "match": "\\b(vector|set|map|optional|result)\\b"
-        },
-        {
-          "name": "support.function.spicy",
-          "match": "\\b(print|assert|pack|unpack|confirm|reject|cast|new|add|unset)\\b"
-        }
-      ]
-    },
-    "typedecl": {
-      "patterns": [
-        {
-          "name": "keyword.declaration.class.spicy",
-          "match": "\\bunit\\b"
-        },
-        {
-          "name": "keyword.declaration.struct.spicy",
-          "match": "\\bstruct\\b"
-        },
-        {
-          "name": "keyword.declaration.enum.spicy",
-          "match": "\\benum\\b"
-        },
-        {
-          "name": "entity.other.attribute-name.spicy",
-          "match": "\\s&\\w+\\b"
-        }
-      ]
-    },
-    "visibility": {
-      "patterns": [
-        {
-          "name": "storage.modifier.spicy",
-          "match": "\\b(public|global|local)\\b"
-        }
-      ]
-    },
-    "type": {
-      "patterns": [
-        {
-          "name": "keyword.declaration.type.spicy",
-          "match": "\\btype\\b"
-        },
-        {
-          "name": "storage.type.spicy",
-          "match": "\\bvar\\b"
-        },
-        {
-          "name": "storage.type.spicy",
-          "match": "\\bskip\\b"
-        },
-        {
-          "name": "storage.modifier.spicy",
-          "match": "\\b(const|inout)\\b"
-        }
-      ]
-    },
-    "regexps": {
-      "name": "string.regexp.spicy",
-      "begin": "(?<=[:,=(\\s])/",
-      "end": "/",
-      "patterns": [
-        {
-          "name": "constant.character.escape.spicy",
-          "match": "\\\\."
-        }
-      ]
-    },
-    "ports": {
-      "patterns": [
-        {
-          "name": "constant.other.port.spicy",
-          "match": "\\b\\d+/(tcp|udp|icmp)\\b"
-        }
-      ]
-    },
-    "networks": {
-      "patterns": [
-        {
-          "name": "constant.other.network.spicy",
-          "match": "\\b\\d+\\.\\d+\\.\\d+\\.\\d+/\\d+\\b"
-        }
-      ]
-    },
-    "addresses": {
-      "patterns": [
-        {
-          "name": "constant.other.address.spicy",
-          "match": "\\b\\d+\\.\\d+\\.\\d+\\.\\d+\\b"
-        },
-        {
-          "name": "constant.other.address.ipv6.spicy",
-          "match": "\\[[a-fA-F0-9:]+\\]"
-        }
-      ]
-    },
-    "numbers": {
-      "patterns": [
-        {
-          "name": "constant.numeric.hex.spicy",
-          "match": "\\b0x[a-fA-F0-9]+(\\.[a-fA-F0-9]+)?(p\\d+)?\\b"
-        },
-        {
-          "name": "constant.numeric.float.spicy",
-          "match": "\\b\\d+\\.\\d+\\b"
-        },
-        {
-          "name": "constant.numeric.float.spicy",
-          "match": "\\b\\d+[eE]\\d+\\b"
-        },
-        {
-          "name": "constant.numeric.integer.spicy",
-          "match": "\\b\\d+\\b"
-        }
-      ]
-    },
-    "preproc": {
-      "patterns": [
-        {
-          "name": "keyword.other.spicy",
-          "match": "@\\w+"
-        }
-      ]
-    }
-  },
-  "scopeName": "source.spicy"
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Spicy",
+	"fileTypes": ["spicy"],
+	"patterns": [
+		{ "include": "#preproc" },
+		{ "include": "#comments" },
+		{ "include": "#bytes-literal" },
+		{ "include": "#strings" },
+		{ "include": "#regexps" },
+		{ "include": "#ports" },
+		{ "include": "#networks" },
+		{ "include": "#addresses" },
+		{ "include": "#numbers" },
+		{ "include": "#builtins" },
+		{ "include": "#typedecl" },
+		{ "include": "#visibility" },
+		{ "include": "#type" },
+		{ "include": "#keywords" }
+	],
+	"repository": {
+		"keywords": {
+			"patterns": [
+				{
+					"name": "keyword.control.spicy",
+					"match": "\\bassert-exception\\b"
+				},
+				{
+					"name": "keyword.control.spicy",
+					"match": "\\b(if|else|while|for|foreach|in|return|switch|stop|throw|break|continue)\\b"
+				},
+				{
+					"name": "keyword.operator.word.spicy",
+					"match": "!in\\b"
+				},
+				{
+					"name": "keyword.spicy",
+					"match": "\\bmodule\\b"
+				},
+				{
+					"name": "constant.language.spicy",
+					"match": "(True|False)"
+				},
+				{
+					"name": "support.function.spicy",
+					"match": "\\b(function|hook)\\b"
+				},
+				{
+					"name": "keyword.control.import.spicy",
+					"match": "\\bimport\\b"
+				},
+				{
+					"name": "variable.language.spicy",
+					"match": "\\bself\\b"
+				},
+				{
+					"name": "variable.language.spicy",
+					"match": "\\$\\$"
+				},
+				{
+					"match": "(%(\\w+)(-\\w+))*\\s*(;|=)",
+					"captures": {
+						"1": { "name": "entity.other.attribute-name.spicy" }
+					}
+				},
+				{
+					"match": "%\\w+",
+					"name": "keyword.other.hook.spicy"
+				},
+				{
+					"match": "\\b(on)\\b",
+					"name": "keyword.other.spicy"
+				},
+				{
+					"name": "variable.other.capture.spicy",
+					"match": "\\$\\d+"
+				},
+				{
+					"name": "keyword.operator.range.spicy",
+					"match": "\\.\\."
+				},
+				{
+					"name": "keyword.operator.arrow.spicy",
+					"match": "->"
+				},
+				{
+					"name": "keyword.operator.spicy",
+					"match": "(\\+\\+|--|\\+=|-=|\\*=|/=|==|!=|<=|>=|<<|>>|&&|\\|\\||\\*\\*|\\+|-|\\*|/|%|<|>|\\^|~|!)"
+				},
+				{
+					"name": "keyword.operator.access.spicy",
+					"match": "(\\.\\?|\\?\\.)"
+				}
+			]
+		},
+		"bytes-literal": {
+			"name": "string.quoted.double.bytes.spicy",
+			"begin": "b\"",
+			"end": "\"",
+			"patterns": [
+				{
+					"name": "constant.character.escape.spicy",
+					"match": "\\\\."
+				}
+			]
+		},
+		"strings": {
+			"name": "string.quoted.double.spicy",
+			"begin": "\"",
+			"end": "\"",
+			"patterns": [
+				{
+					"name": "constant.character.escape.spicy",
+					"match": "\\\\."
+				}
+			]
+		},
+		"comments": {
+			"patterns": [
+				{
+					"name": "comment.line.spicy",
+					"match": "#(.*)$"
+				}
+			]
+		},
+		"builtins": {
+			"patterns": [
+				{
+					"name": "storage.type.spicy",
+					"match": "\\b(u?int(8|16|32|64))\\b"
+				},
+				{
+					"name": "storage.type.spicy",
+					"match": "\\b(bitfield|bool|bytes|string|sink)\\b"
+				},
+				{
+					"name": "storage.type.spicy",
+					"match": "\\b(vector|set|map|optional|result)\\b"
+				},
+				{
+					"name": "support.function.spicy",
+					"match": "\\b(print|assert|pack|unpack|confirm|reject|cast|new|add|unset)\\b"
+				}
+			]
+		},
+		"typedecl": {
+			"patterns": [
+				{
+					"name": "keyword.declaration.class.spicy",
+					"match": "\\bunit\\b"
+				},
+				{
+					"name": "keyword.declaration.struct.spicy",
+					"match": "\\bstruct\\b"
+				},
+				{
+					"name": "keyword.declaration.enum.spicy",
+					"match": "\\benum\\b"
+				},
+				{
+					"name": "entity.other.attribute-name.spicy",
+					"match": "\\s&\\w+\\b"
+				}
+			]
+		},
+		"visibility": {
+			"patterns": [
+				{
+					"name": "storage.modifier.spicy",
+					"match": "\\b(public|global|local)\\b"
+				}
+			]
+		},
+		"type": {
+			"patterns": [
+				{
+					"name": "keyword.declaration.type.spicy",
+					"match": "\\btype\\b"
+				},
+				{
+					"name": "storage.type.spicy",
+					"match": "\\bvar\\b"
+				},
+				{
+					"name": "storage.type.spicy",
+					"match": "\\bskip\\b"
+				},
+				{
+					"name": "storage.modifier.spicy",
+					"match": "\\b(const|inout)\\b"
+				}
+			]
+		},
+		"regexps": {
+			"name": "string.regexp.spicy",
+			"begin": "(?<=[:,=(\\s])/",
+			"end": "/",
+			"patterns": [
+				{
+					"name": "constant.character.escape.spicy",
+					"match": "\\\\."
+				}
+			]
+		},
+		"ports": {
+			"patterns": [
+				{
+					"name": "constant.other.port.spicy",
+					"match": "\\b\\d+/(tcp|udp|icmp)\\b"
+				}
+			]
+		},
+		"networks": {
+			"patterns": [
+				{
+					"name": "constant.other.network.spicy",
+					"match": "\\b\\d+\\.\\d+\\.\\d+\\.\\d+/\\d+\\b"
+				}
+			]
+		},
+		"addresses": {
+			"patterns": [
+				{
+					"name": "constant.other.address.spicy",
+					"match": "\\b\\d+\\.\\d+\\.\\d+\\.\\d+\\b"
+				},
+				{
+					"name": "constant.other.address.ipv6.spicy",
+					"match": "\\[[a-fA-F0-9:]+\\]"
+				}
+			]
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"name": "constant.numeric.hex.spicy",
+					"match": "\\b0x[a-fA-F0-9]+(\\.[a-fA-F0-9]+)?(p\\d+)?\\b"
+				},
+				{
+					"name": "constant.numeric.float.spicy",
+					"match": "\\b\\d+\\.\\d+\\b"
+				},
+				{
+					"name": "constant.numeric.float.spicy",
+					"match": "\\b\\d+[eE]\\d+\\b"
+				},
+				{
+					"name": "constant.numeric.integer.spicy",
+					"match": "\\b\\d+\\b"
+				}
+			]
+		},
+		"preproc": {
+			"patterns": [
+				{
+					"name": "keyword.other.spicy",
+					"match": "@\\w+"
+				}
+			]
+		}
+	},
+	"scopeName": "source.spicy"
 }
